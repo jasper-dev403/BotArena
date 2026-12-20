@@ -4,6 +4,8 @@ Can a language model write a Snake bot that wins a tournament?
 
 [Play Snake](https://jasperthornelyman.github.io/BotArena/) · [Build a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) · [Leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) · [How it works](https://jasperthornelyman.github.io/BotArena/?page=about)
 
+To play against a bot, open the leaderboard and choose **Play** beside a script. You can expand a model to pick one of its runs. Practice games never affect standings.
+
 Each attempt starts with a single prompt. The model writes a JavaScript function that plays every game in that run. Every turn, that function sees the board from its own snake’s perspective and picks a direction. It has no access to the other player’s code. There are no model calls during play.
 
 ## One game to watch
