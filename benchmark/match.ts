@@ -99,7 +99,7 @@ export function runMatch(
   return { frames, failures };
 }
 
-function startBoard(seed: number) {
+export function startBoard(seed: number) {
   if (!Number.isInteger(seed) || seed < 0 || seed > 4294967295)
     throw new RangeError("Expected an unsigned 32-bit seed");
   const spawn = generator(seed);
