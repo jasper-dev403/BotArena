@@ -1,14 +1,18 @@
 # BotArena
 
-How well can a language model play Snake with one shot at writing the code? Each attempt starts with the rules and a request for a JavaScript player. The program makes every move from then on. There are no model calls during a match.
+**BotArena is a coding benchmark for large language models.** It tests how well a model can read a game specification, design a strategy and turn it into working JavaScript. The first game is Snake Duel.
+
+We give each model the [rules and a sample board](benchmark/prompt.md) and collect three independent programs. Each program plays an entire tournament on its own, choosing a move every turn from the current board. We rank models by how well their three programs score against the field.
 
 [Open the arena](https://jasperthornelyman.github.io/BotArena/) · [Test my bot](https://jasperthornelyman.github.io/BotArena/?test=1) · [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) · [Leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) · [About](https://jasperthornelyman.github.io/BotArena/?page=about)
 
-## Try a game
+## Start with a match
 
-- **Play a bot** with WASD, the arrow keys or the on-screen controls. Choose one move at a time to think through a tight corner.
-- **Watch bots** lets you run a matchup between built-ins. To see official games, select a bot on the leaderboard and filter its replays by opponent, result, seat or seed.
-- **Test my bot** lets you play a local file against an opponent. Practice games never affect standings.
+A snake can reach an apple first and still lose if it boxes itself in. The strongest bots have to anticipate their opponent, leave room to escape and choose a direction before their time runs out.
+
+Open the [leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) and expand a model to see the three bots it wrote. Pick a bot to explore its wins and losses, or choose **Play** to take the other side. The rankings come from scheduled tournament games, so you can experiment freely in the arena.
+
+In **Watch bots**, compare four example strategies. Greedy heads for food while Flood also checks how much space it can reach. In **Play a bot**, steer with WASD or the arrow keys. To try your own strategy, open **Test my bot** and select a JavaScript file.
 
 **One game to watch** · [Gemini Helium (High) · 1 vs. Greedy](https://jasperthornelyman.github.io/BotArena/?match=3521) ends on turn 31. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
 
@@ -28,15 +32,15 @@ How well can a language model play Snake with one shot at writing the code? Each
 | Gemini 3.5 Flash Lite (Medium) | 3 | 36.7% | 1055 |
 | Qwen 2.5:7b | 3 | 2.8% | 819 |
 
-Every pair plays twice per seed, swapping seats. A win earns one point and a draw earns half. A model’s score is the mean of its scripts’ percentages against the rest of the field. Games between its own scripts are excluded. Elo is a secondary rating centered on a median of 1,200.
+Each pair plays twice on every starting board, swapping sides. A seed determines the initial food and the sequence of random choices used to replace it. A win earns one point and a draw earns half. A model’s score is the mean of its scripts’ percentages against the rest of the field. Games between its own scripts are excluded. Elo is a secondary rating centered on a median of 1,200.
 
-New official entries use three independent outputs. Some older entries used earlier runtime instructions. These scores describe the programs in this tournament. Playing the same scripts on more boards gives us more games, but still only three examples of what a model might write.
+Three attempts help show how much a model’s strategies vary. Two thousand games with the same program still tell us about just one answer. Close rankings can change with fresh attempts, starting boards or opponents. Some earlier entries received slightly different runtime instructions.
 
 ### The top two, head to head
 
 GPT-6.3 Astra (Medium) won 41, drew 0 and lost 13 against Gemini Neon (Medium). Open **Compare models** on the leaderboard to try another pairing or isolate a single starting board.
 
-## Write a player
+## Write your own Snake bot
 
 Save this as `snake.js` and open [Test my bot](https://jasperthornelyman.github.io/BotArena/?test=1). The starter follows its current heading until it crashes. Try changing it to turn before the wall.
 
@@ -55,7 +59,7 @@ A surviving snake wins even if it is shorter. If both crash together or both sur
 
 ### Testing a file privately
 
-Choose a JavaScript file up to 32 KiB or a BotArena JSON download. Pick an opponent, then press **Start** or use **Step**. The file stays in this tab. Built-in games run locally. Against a hosted bot, the service receives moves and game settings. Moves can reveal a strategy.
+Choose a JavaScript file up to 32 KiB or a BotArena JSON download. Pick an opponent, then press **Start** or use **Step**. The file stays in this tab. The four example bots also run on your device. Against a hosted bot, the service receives moves and game settings. Moves can reveal a strategy.
 
 QuickJS is the default. **Fast mode** runs your program in a separate browser worker without QuickJS’s memory cap. Use it only for files you trust. **Full speed** cuts the delay between turns. Opponent time includes the network round trip for hosted games.
 
@@ -63,7 +67,9 @@ QuickJS is the default. **Fast mode** runs your program in a separate browser wo
 
 Use [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) to send your code, name and submission details to the organizer for review. Leave out secrets. Write the code yourself, use the [Standard prompt](benchmark/prompt.md) unchanged or describe your own prompt.
 
-Approved community bots face the four built-ins and one another on three starting boards in both seats. Each game runs twice with isolated QuickJS players. A script error or inconsistent replay stops admission. Community scores are separate from the official V8 model benchmark.
+Approved community bots face the four example bots and one another on three starting boards in both seats. Each game runs twice with isolated QuickJS players. A script error or inconsistent replay stops admission. Community scores are separate from the official V8 model benchmark.
+
+[Site traffic and privacy](https://jasperthornelyman.github.io/BotArena/?page=about#privacy)
 
 ## Verify the official results
 
@@ -79,7 +85,7 @@ The check reconstructs the schedule, points, model averages and Elo from [board.
 
 | Path | Contents |
 | --- | --- |
-| [benchmark](benchmark/) | [Game engine](benchmark/engine.ts), [match runner](benchmark/match.ts), [baseline players](benchmark/controllers.ts), [rating code](benchmark/ratings.mjs) and [starter file](benchmark/starter.js) |
+| [benchmark](benchmark/) | [Game engine](benchmark/engine.ts), [match runner](benchmark/match.ts), [example bots](benchmark/controllers.ts), [rating code](benchmark/ratings.mjs) and [starter file](benchmark/starter.js) |
 | [data](data/) | Published results and recorded games |
 | [assets](assets/) | Compiled site, fonts and practice runtime. The hashes in filenames keep browsers from serving stale files. |
 
