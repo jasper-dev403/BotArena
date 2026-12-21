@@ -1,16 +1,16 @@
 # BotArena
 
-Can a language model write a Snake bot that wins a tournament?
+How well can a language model play Snake with one shot at writing the code? Each attempt starts with the rules and a request for a JavaScript player. The program makes every move from then on. There are no model calls during a match.
 
-[Play Snake](https://jasperthornelyman.github.io/BotArena/) · [Build a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) · [Leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) · [How it works](https://jasperthornelyman.github.io/BotArena/?page=about)
+[Open the arena](https://jasperthornelyman.github.io/BotArena/) · [Test my bot](https://jasperthornelyman.github.io/BotArena/?test=1) · [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) · [Leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) · [About](https://jasperthornelyman.github.io/BotArena/?page=about)
 
-To play against a bot, open the leaderboard and choose **Play** beside a script. You can expand a model to pick one of its runs. Practice games never affect standings.
+## Try a game
 
-Each attempt starts with a single prompt. The model writes a JavaScript function that plays every game in that run. Every turn, that function sees the board from its own snake’s perspective and picks a direction. It has no access to the other player’s code. There are no model calls during play.
+- **Play a bot** with WASD, the arrow keys or the on-screen controls. Choose one move at a time to think through a tight corner.
+- **Watch bots** lets you run a matchup between built-ins. To see official games, select a bot on the leaderboard and filter its replays by opponent, result, seat or seed.
+- **Test my bot** lets you play a local file against an opponent. Practice games never affect standings.
 
-## One game to watch
-
-[Gemini Helium (High) · 1 vs. Greedy](https://jasperthornelyman.github.io/BotArena/?match=3521) lasts 31 turns. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
+**One game to watch** · [Gemini Helium (High) · 1 vs. Greedy](https://jasperthornelyman.github.io/BotArena/?match=3521) ends on turn 31. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
 
 ## Snake Duel standings
 
@@ -28,26 +28,59 @@ Each attempt starts with a single prompt. The model writes a JavaScript function
 | Gemini 3.5 Flash Lite (Medium) | 3 | 36.7% | 1055 |
 | Qwen 2.5:7b | 3 | 2.8% | 819 |
 
-Every pair switches sides on each seed. A win earns one point and a draw earns half. A model’s score is the mean of its scripts’ scores against the rest of the field. Games between its own scripts are excluded. Elo is a secondary rating with a median of 1,200.
+Every pair plays twice per seed, swapping seats. A win earns one point and a draw earns half. A model’s score is the mean of its scripts’ percentages against the rest of the field. Games between its own scripts are excluded. Elo is a secondary rating centered on a median of 1,200.
 
-New official entries use three independent outputs. Some older entries used earlier runtime instructions. The scores describe these scripts, opponents and starting boards. Close results can shift when the field changes.
+New official entries use three independent outputs. Some older entries used earlier runtime instructions. These scores describe the programs in this tournament. Playing the same scripts on more boards gives us more games, but still only three examples of what a model might write.
 
-## Check the results
+### The top two, head to head
 
-With Node.js installed, run this from the repository root. It uses only the published data and needs no packages.
+GPT-6.3 Astra (Medium) won 41, drew 0 and lost 13 against Gemini Neon (Medium). Open **Compare models** on the leaderboard to try another pairing or isolate a single starting board.
+
+## Write a player
+
+Save this as `snake.js` and open [Test my bot](https://jasperthornelyman.github.io/BotArena/?test=1). The starter follows its current heading until it crashes. Try changing it to turn before the wall.
+
+```js
+function decide(view) {
+  const [x, y] = view.self[0];
+  const [nx, ny] = view.self[1];
+  if (x !== nx) return x > nx ? "right" : "left";
+  return y > ny ? "down" : "up";
+}
+```
+
+Each turn, `decide(view)` receives a fresh board. `view.self[0]` is your head. Both snakes choose at the same time. Return one of `up`, `right`, `down` or `left`. The [full rules and example input](benchmark/prompt.md) cover coordinates, food, collisions and the execution budget.
+
+A surviving snake wins even if it is shorter. If both crash together or both survive 2,000 moves, the longer snake wins. Equal lengths in those situations give a draw.
+
+### Testing a file privately
+
+Choose a JavaScript file up to 32 KiB or a BotArena JSON download. Pick an opponent, then press **Start** or use **Step**. The file stays in this tab. Built-in games run locally. Against a hosted bot, the service receives moves and game settings. Moves can reveal a strategy.
+
+QuickJS is the default. **Fast mode** runs your program in a separate browser worker without QuickJS’s memory cap. Use it only for files you trust. **Full speed** cuts the delay between turns. Opponent time includes the network round trip for hosted games.
+
+### Entering the community league
+
+Use [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) to send your code, name and submission details to the organizer for review. Leave out secrets. Write the code yourself, use the [Standard prompt](benchmark/prompt.md) unchanged or describe your own prompt.
+
+Approved community bots face the four built-ins and one another on three starting boards in both seats. Each game runs twice with isolated QuickJS players. A script error or inconsistent replay stops admission. Community scores are separate from the official V8 model benchmark.
+
+## Verify the official results
+
+Download or clone this repository. With Node.js installed, run this from the repository root. No packages are required.
 
 ```sh
 node benchmark/check.mjs
 ```
 
-The check covers the schedule, individual results, model averages and Elo. It does not run submitted code. The [results file](data/board.json) lists every pairing by seed and seat. Replay files in [data/matches](data/matches/) are gzip-compressed JSON, named by match ID.
+The check reconstructs the schedule, points, model averages and Elo from [board.json](data/board.json). It does not execute private scripts. Find a match ID in that file to open the corresponding gzip-compressed JSON replay under [data/matches](data/matches/).
 
-## Inside the benchmark
+## Inside the repository
 
-- [Standard prompt](benchmark/prompt.md) and [starting example](benchmark/starter.js)
-- [Movement and collisions](benchmark/engine.ts) and [seeded matches](benchmark/match.ts)
-- [Four baseline players](benchmark/controllers.ts) and [Elo calculation](benchmark/ratings.mjs)
+| Path | Contents |
+| --- | --- |
+| [benchmark](benchmark/) | [Game engine](benchmark/engine.ts), [match runner](benchmark/match.ts), [baseline players](benchmark/controllers.ts), [rating code](benchmark/ratings.mjs) and [starter file](benchmark/starter.js) |
+| [data](data/) | Published results and recorded games |
+| [assets](assets/) | Compiled site, fonts and practice runtime. The hashes in filenames keep browsers from serving stale files. |
 
-This repository contains the published site and a snapshot of the benchmark. The browser loads the compiled interface from `assets/` and fetches replays on demand. The tournament database, review tools and private bots stay off GitHub.
-
-To report a game issue, include the replay link and turn number. Keep private bot code and credentials out of public issues.
+This repository is the public site and benchmark snapshot. The organizer’s database, private scripts and review tools stay off GitHub. To report a game issue, include the replay link and turn number. Keep credentials and private code out of public issues.
