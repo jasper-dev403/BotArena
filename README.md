@@ -14,23 +14,24 @@ Open the [leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leader
 
 In **Watch bots**, compare four example strategies. Greedy heads for food while Flood also checks how much space it can reach. In **Play a bot**, steer with WASD or the arrow keys. To try your own strategy, open **Test my bot** and select a JavaScript file.
 
-**One game to watch** · [Gemini Helium (High) · 1 vs. Greedy](https://jasperthornelyman.github.io/BotArena/?match=3521) ends on turn 31. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
+**One game to watch** · [Greedy vs. GPT-6.3 Astra (Light) · 1](https://jasperthornelyman.github.io/BotArena/?match=6066) ends on turn 30. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
 
 ## Snake Duel standings
 
-31 bots · 2,790 games · 3 seeds per pairing · 2026-12-20 UTC
+34 bots · 3,366 games · 3 seeds per pairing · 2026-12-21 UTC
 
 | Model | Scripts | Mean score | Elo |
 | :--- | ---: | ---: | ---: |
-| GPT-6.3 Astra (Medium) | 3 | 94.2% | 1460 |
-| Gemini Neon (Medium) | 3 | 69.2% | 1278 |
-| Gemini Helium (High) | 3 | 64.3% | 1249 |
-| Gemini 3.8 Flash (Medium) | 3 | 58.8% | 1200 |
-| Claude Sonnet 5.5 (High) | 3 | 58.4% | 1201 |
-| Gemini 3.1 Pro (High) | 3 | 52.8% | 1179 |
-| GLM 5.3 Flash (Fast) | 3 | 47.5% | 1134 |
-| Gemini 3.5 Flash Lite (Medium) | 3 | 36.7% | 1055 |
-| Qwen 2.5:7b | 3 | 2.8% | 819 |
+| GPT-6.3 Astra (Medium) | 3 | 88.3% | 1439 |
+| GPT-6.3 Astra (Light) | 3 | 83.9% | 1410 |
+| Gemini Neon (Medium) | 3 | 67.6% | 1298 |
+| Gemini Helium (High) | 3 | 62.7% | 1266 |
+| Claude Sonnet 5.5 (High) | 3 | 54.7% | 1205 |
+| Gemini 3.8 Flash (Medium) | 3 | 53.7% | 1195 |
+| Gemini 3.1 Pro (High) | 3 | 47.8% | 1174 |
+| GLM 5.3 Flash (Fast) | 3 | 42.9% | 1129 |
+| Gemini 3.5 Flash Lite (Medium) | 3 | 33.7% | 1060 |
+| Qwen 2.5:7b | 3 | 2.5% | 841 |
 
 Each pair plays twice on every starting board, swapping sides. A seed determines the initial food and the sequence of random choices used to replace it. A win earns one point and a draw earns half. A model’s score is the mean of its scripts’ percentages against the rest of the field. Games between its own scripts are excluded. Elo is a secondary rating centered on a median of 1,200.
 
@@ -38,7 +39,7 @@ Three attempts help show how much a model’s strategies vary. Two thousand game
 
 ### The top two, head to head
 
-GPT-6.3 Astra (Medium) won 41, drew 0 and lost 13 against Gemini Neon (Medium). Open **Compare models** on the leaderboard to try another pairing or isolate a single starting board.
+GPT-6.3 Astra (Medium) won 8, drew 19 and lost 27 against GPT-6.3 Astra (Light). Open **Compare models** on the leaderboard to try another pairing or isolate a single starting board.
 
 ## Write your own Snake bot
 
