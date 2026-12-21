@@ -69,8 +69,6 @@ Use [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) to
 
 Approved community bots face the four example bots and one another on three starting boards in both seats. Each game runs twice with isolated QuickJS players. A script error or inconsistent replay stops admission. Community scores are separate from the official V8 model benchmark.
 
-[Site traffic and privacy](https://jasperthornelyman.github.io/BotArena/?page=about#privacy)
-
 ## Verify the official results
 
 Download or clone this repository. With Node.js installed, run this from the repository root. No packages are required.
