@@ -1,3 +1,4 @@
+import { runtimeVersion } from "./runtime.mjs";
 import { positionKey } from "./position-cache.mjs";
 import {
   threadMs,
@@ -6,27 +7,17 @@ import {
   attemptStatus,
   watchdogMs,
 } from "./decision-budget.mjs";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
 import { decisionTimeout, heapMiB } from "../src/games/snake/protocol.ts";
 import { parse } from "acorn";
 
 const legal = ["up", "down", "left", "right"];
-const addon = new URL(
-  "../work/v8/node_modules/isolated-vm/out/isolated_vm.node",
-  import.meta.url,
-);
 if (
-  process.versions.node !== "22.16.0" ||
-  process.versions.v8 !== "12.4.254.21-node.26" ||
-  createHash("sha256").update(readFileSync(addon)).digest("hex") !==
-    "a8c611d404e280e2c5f2dd29059095fe4f645e3d4fdeaf51d0cfef99e971a07a"
+  process.versions.node !== runtimeVersion ||
+  typeof process.threadCpuUsage !== "function"
 )
-  throw Error(
-    "This local V8 league requires Node 22.16.0 and the pinned Windows x64 isolated-vm 5.0.4 build. See README.md.",
-  );
+  throw Error("Run npm run setup, then use the npm scripts to start BotArena.");
 const { default: ivm } =
-  await import("../work/v8/node_modules/isolated-vm/isolated-vm.js");
+  await import("../runtime/node_modules/isolated-vm/isolated-vm.js");
 // Pinned runtime for local owner-reviewed programs. No callbacks into Node.
 export function guest(source) {
   let play, iso, abort, keyFor;

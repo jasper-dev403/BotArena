@@ -1,19 +1,10 @@
-import koffi from "koffi";
 import { parentPort, workerData } from "node:worker_threads";
 import { decisionMs } from "../src/games/snake/protocol.ts";
 
-// applySync runs guest code on this Windows thread. GetThreadTimes reports
-// user + kernel CPU in 100 ns units. Scheduling gaps consume no budget.
-// -2 is the Windows pseudo-handle for the calling thread.
-const kernel = koffi.load("kernel32.dll");
-const readTimes = kernel.func(
-  "int GetThreadTimes(intptr_t, void*, void*, void*, void*)",
-);
-const times = new BigUint64Array(4);
-const outputs = Array.from(times, (_, i) => times.subarray(i, i + 1));
+// Only the calling thread is charged for synchronous V8 execution.
 export function threadMs() {
-  if (!readTimes(-2, ...outputs)) throw Error("Cannot read thread CPU time");
-  return Number(times[2] + times[3]) / 10000;
+  const { user, system } = process.threadCpuUsage();
+  return (user + system) / 1000;
 }
 
 // State 0 counts active calls (-1 for an exclusive retry). State 1 counts

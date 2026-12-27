@@ -1,5 +1,4 @@
 import { DatabaseSync } from "node:sqlite";
-import koffi from "koffi";
 import { database, snake } from "./selected.mjs";
 import { runJob } from "./jobs.mjs";
 import { publishResults } from "../server/pages.mjs";
@@ -17,11 +16,16 @@ if (
 )
   throw Error("Usage: npm run overnight -- [--check] [2–" + workerLimit + "]");
 
-const kernel = koffi.load("kernel32.dll");
-const power = kernel.func("int GetSystemPowerStatus(void*)");
-const execution = kernel.func("uint32_t SetThreadExecutionState(uint32_t)");
+// Only Windows supports the optional AC and stay-awake guard.
+let power, execution;
+if (process.platform === "win32") {
+  const { default: koffi } = await import("koffi");
+  const kernel = koffi.load("kernel32.dll");
+  power = kernel.func("int GetSystemPowerStatus(void*)");
+  execution = kernel.func("uint32_t SetThreadExecutionState(uint32_t)");
+}
 const data = Buffer.alloc(12);
-const onAC = () => power(data) !== 0 && data[0] === 1;
+const onAC = () => power && power(data) !== 0 && data[0] === 1;
 const db = new DatabaseSync(database, { readOnly: check });
 db.exec("PRAGMA busy_timeout=5000");
 let timer,
@@ -50,12 +54,17 @@ try {
       width +
       " workers",
   );
-  console.log(onAC() ? "AC power connected." : "Plug in before starting.");
+  if (!power)
+    console.log(
+      "Power monitoring is unavailable. Connect power and disable sleep for this run.",
+    );
+  else console.log(onAC() ? "AC power connected." : "Plug in before starting.");
   if (check) console.log("Read-only check. No run started.");
   else {
-    if (!onAC()) throw Error("AC power is required.");
-    if (!execution(0x80000001)) throw Error("Unable to prevent idle sleep.");
-    awake = true;
+    if (power && !onAC()) throw Error("AC power is required.");
+    if (execution && !execution(0x80000001))
+      throw Error("Unable to prevent idle sleep.");
+    awake = Boolean(execution);
     token = claim(db, snake, job.token);
     console.log(
       "Running. Keep this terminal open. Press Ctrl+C to pause. The display can turn off.",
@@ -63,7 +72,7 @@ try {
     process.on("SIGINT", () => pause("Paused from terminal."));
     let reported = job.done;
     timer = setInterval(() => {
-      if (!onAC())
+      if (power && !onAC())
         return pause(
           "Paused because AC power was lost or could not be verified.",
         );

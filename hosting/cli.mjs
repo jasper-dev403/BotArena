@@ -1,10 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 const dir = fileURLToPath(new URL(".", import.meta.url));
-const node =
-  process.platform === "win32"
-    ? dir + "node_modules/node-win-x64/bin/node.exe"
-    : process.execPath;
+const node = process.execPath;
 const args = process.argv.slice(2);
 const result = spawnSync(
   node,

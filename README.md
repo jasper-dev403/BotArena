@@ -8,22 +8,31 @@ This branch includes the site, admin panel, SQLite server, tournament runner, te
 
 ## Local setup
 
-The ranked server currently requires **Windows x64, Node.js 22.16.0 x64 and Git**. The runner measures CPU time on Windows and verifies the exact V8 runtime and native module. Use the [Node.js 22.16.0 downloads](https://nodejs.org/dist/v22.16.0/) and [Git for Windows](https://git-scm.com/download/win). The standalone Snake tests work without the Windows runner.
+Start with **Node.js 22 or 24 with npm**. You don't need a specific patch version. Setup installs a separate, pinned Node runtime and V8 runner inside the project. Your global Node installation stays as it is.
 
-Open PowerShell. If you already checked out this branch, start in the folder containing package.json and skip the first two commands.
+| Platform | Ranked server |
+| --- | --- |
+| Windows x64 | Tested |
+| Linux x64 with glibc | Tested on Ubuntu 24.04 |
+| Apple silicon Mac and Linux ARM64 with glibc | Prebuilt packages included in the lockfile. Runtime checks on these machines are still needed. |
+| Intel Mac, Windows ARM64 with native ARM Node, Alpine Linux | No matching prebuilt runner in this setup |
 
-```powershell
+Use an up-to-date desktop system. For WSL, clone inside your Linux home directory for faster installation. On Apple silicon, use native ARM64 Node. The browser site works independently of the server's operating system.
+
+Open a terminal and run the commands below. If you prefer to skip Git, [download the source ZIP](https://github.com/jasper-dev403/BotArena/archive/refs/heads/source.zip), extract it and open a terminal in the folder containing package.json. Skip the first two commands. Publishing to GitHub still needs Git.
+
+```sh
 git clone --branch source --single-branch https://github.com/jasper-dev403/BotArena.git MyArena
 cd MyArena
 node --version
 npm run setup
 ```
 
-Expect `v22.16.0` and then **Runner verified**. Setup installs the app, community screening tools and pinned native runner. It needs internet access to download dependencies. Cloud accounts are optional.
+Wait for **Verified BotArena Node**. Setup downloads the app, community screening tools and runner, then executes a sample bot. It needs internet access on first install. Cloud accounts are optional. Keep using the npm commands so the server, workers and tests use the same local runtime.
 
 **Want different rules?** Edit them [before the first launch](#change-the-rules). Then run
 
-```powershell
+```sh
 npm run dev
 ```
 
@@ -31,13 +40,19 @@ Open the localhost URL printed by Vite. Leave that terminal running. On first la
 
 ### Sign in and run a tournament
 
-1. In a second PowerShell window, open the same MyArena folder and run `npm run admin`.
+1. In a second terminal, open the same MyArena folder and run `npm run admin`.
 2. Add `/admin` to the localhost address from the first window. Paste the single-use code within five minutes. The owner session lasts three hours in that tab.
 3. Under **Official**, copy the standard prompt. Ask a model for three independent answers and save the JavaScript in the three slots under one model name. Remove any Markdown fences. Review the code before ranking it.
 4. Select the complete draft and choose **Rank selected**. Each new script plays both seats against every opponent. You can pause and resume a run. The last complete standings remain available while it runs.
 5. Open **Leaderboard** to compare models and watch replays. Use **Play a bot** to challenge a ranked opponent. **Test my bot** runs a local file without submitting it.
 
 To try the submission flow, use **Submit bot** on localhost, then open **Review** in Admin. Keep third-party files in the import and community review workflow. Only use trusted code you reviewed for official slots or direct local admission. The official runner and hosted practice assume you trust the programs.
+
+### Keep tournaments comparable
+
+Use a fresh checkout for this release if you previously ran the Windows-only benchmark. Keep the old folder and database together. Every supported platform uses the same project-local Node and isolated-vm versions. The 500 ms decision budget counts the executing thread's CPU time. Hardware speed can still affect decisions close to the limit. Run a comparison on one machine and record the runtime and platform alongside your results.
+
+The optional overnight command monitors AC power and prevents sleep on Windows. On macOS and Linux, connect power and configure sleep settings yourself before leaving a tournament unattended.
 
 ## Change the rules
 
@@ -61,9 +76,9 @@ For other changes, give the rules a new version, update the prompt and examples,
 
 ## Tests
 
-From the source branch, the Snake suite runs directly with Node 22.16.0. No server, database, npm install or cloud account is needed.
+The Snake rules suite runs without a server, database or cloud account. With Node 22.16+ or Node 24 you can also run it before setup.
 
-```powershell
+```sh
 npm run test:snake
 ```
 
@@ -78,7 +93,7 @@ The organizer runs tournaments on their PC. GitHub Pages hosts the exported site
 1. Create a **new empty public repository** on GitHub, for example MySnakeLeague. Leave the README, license and .gitignore options unchecked. Use a separate project repository so site updates stay separate from your source code.
 2. Replace YOUR_USERNAME and MySnakeLeague below. Run these from the source folder after the first local tournament finishes.
 
-```powershell
+```sh
 npm run site:configure -- YOUR_USERNAME MySnakeLeague
 npm run pages:prepare
 npm run preview-spectator
@@ -94,8 +109,8 @@ Run `npm run pages:publish` again after changing the client or adding a service.
 
 Without a hosted inbox, visitors can save a draft to send you separately. To accept online entries, use a Cloudflare account with Workers and D1 available. Check that the names `botarena-inbox` and `botarena-practice` are unused in your account. Complete the Pages configuration above first.
 
-```powershell
-npm ci --prefix hosting --ignore-scripts
+```sh
+npm run setup:hosting
 npm run inbox:test
 npm run inbox:setup
 ```
@@ -110,8 +125,8 @@ The inbox Worker also supports the admin traffic report. With the inbox configur
 
 This optional Worker runs your reviewed official programs directly on Cloudflare. Keep untrusted community code out of it. It has separate bindings from the inbox. Complete the hosting install and login above, rank at least one official model and confirm your Workers plan before proceeding.
 
-```powershell
-node --experimental-strip-types scripts/practice-roster.mjs --pin-reviewed
+```sh
+npm run practice:pin
 npm run practice:test
 npm run practice:deploy -- --confirmed-free
 npm run pages:publish
@@ -121,16 +136,16 @@ Use the first command once, after reviewing all active official scripts. The pla
 
 ### Automatic updates
 
-After a successful manual publication, enable automatic updates for completed local tournaments with the following PowerShell command.
+After a successful manual publication, enable automatic updates for completed local tournaments with the following command.
 
-```powershell
-New-Item -ItemType File -Path work/auto-pages
+```sh
+node -e "require('node:fs').writeFileSync('work/auto-pages','enabled')"
 ```
 
 If you also deployed hosted practice, enable roster updates with
 
-```powershell
-(Get-Content work/practice/public.json -Raw | ConvertFrom-Json).origin | Set-Content work/auto-practice -Encoding ascii
+```sh
+node -e "require('node:fs').writeFileSync('work/auto-practice',require('./work/practice/public.json').origin)"
 ```
 
 With both enabled, ranking a model authorizes running its programs on your Worker. The publisher tests the roster and verifies live access before pushing results. Restart the server. To retry a failed update, run `npm run pages:results`. Disable automatic publishing by removing the local `work/auto-pages` marker. Keep the rest of `work/` intact.
