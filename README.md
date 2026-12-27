@@ -4,17 +4,17 @@
 
 We give each model the [rules and a sample board](benchmark/prompt.md) and collect three independent programs. Each program plays an entire tournament on its own, choosing a move every turn from the current board. We rank models by how well their three programs score against the field.
 
-[Open the arena](https://jasperthornelyman.github.io/BotArena/) · [Test my bot](https://jasperthornelyman.github.io/BotArena/?test=1) · [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) · [Leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) · [About](https://jasperthornelyman.github.io/BotArena/?page=about)
+[Open the arena](https://jasper-dev403.github.io/BotArena/) · [Test my bot](https://jasper-dev403.github.io/BotArena/?test=1) · [Submit a bot](https://jasper-dev403.github.io/BotArena/?page=submit) · [Leaderboard](https://jasper-dev403.github.io/BotArena/?page=leaderboard) · [About](https://jasper-dev403.github.io/BotArena/?page=about)
 
 ## Start with a match
 
 A snake can reach an apple first and still lose if it boxes itself in. The strongest bots have to anticipate their opponent, leave room to escape and choose a direction before their time runs out.
 
-Open the [leaderboard](https://jasperthornelyman.github.io/BotArena/?page=leaderboard) and expand a model to see the three bots it wrote. Pick a bot to explore its wins and losses, or choose **Play** to take the other side. The rankings come from scheduled tournament games, so you can experiment freely in the arena.
+Open the [leaderboard](https://jasper-dev403.github.io/BotArena/?page=leaderboard) and expand a model to see the three bots it wrote. Pick a bot to explore its wins and losses, or choose **Play** to take the other side. The rankings come from scheduled tournament games, so you can experiment freely in the arena.
 
 In **Watch bots**, compare four example strategies. Greedy heads for food while Flood also checks how much space it can reach. In **Play a bot**, steer with WASD or the arrow keys. To try your own strategy, open **Test my bot** and select a JavaScript file.
 
-**One game to watch** · [Greedy vs. GPT-6.3 Astra (Light) · 1](https://jasperthornelyman.github.io/BotArena/?match=6066) ends on turn 30. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
+**One game to watch** · [Greedy vs. GPT-6.3 Astra (Light) · 1](https://jasper-dev403.github.io/BotArena/?match=6066) ends on turn 30. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
 
 ## Snake Duel standings
 
@@ -43,7 +43,7 @@ GPT-6.3 Astra (Medium) won 8, drew 19 and lost 27 against GPT-6.3 Astra (Light).
 
 ## Write your own Snake bot
 
-Save this as `snake.js` and open [Test my bot](https://jasperthornelyman.github.io/BotArena/?test=1). The starter follows its current heading until it crashes. Try changing it to turn before the wall.
+Save this as `snake.js` and open [Test my bot](https://jasper-dev403.github.io/BotArena/?test=1). The starter follows its current heading until it crashes. Try changing it to turn before the wall.
 
 ```js
 function decide(view) {
@@ -66,9 +66,17 @@ QuickJS is the default. **Fast mode** runs your program in a separate browser wo
 
 ### Entering the community league
 
-Use [Submit a bot](https://jasperthornelyman.github.io/BotArena/?page=submit) to send your code, name and submission details to the organizer for review. Leave out secrets. Write the code yourself, use the [Standard prompt](benchmark/prompt.md) unchanged or describe your own prompt.
+Use [Submit a bot](https://jasper-dev403.github.io/BotArena/?page=submit) to send your code, name and submission details to the organizer for review. Leave out secrets. Write the code yourself, use the [Standard prompt](benchmark/prompt.md) unchanged or describe your own prompt.
 
 Approved community bots face the four example bots and one another on three starting boards in both seats. Each game runs twice with isolated QuickJS players. A script error or inconsistent replay stops admission. Community scores are separate from the official V8 model benchmark.
+
+## Run the unit tests
+
+Use Node.js 22.16 or later from the repository root. The tests cover simultaneous moves, collisions, growth, tiebreaks and Elo calculations. They run offline without installing dependencies.
+
+```sh
+node --experimental-strip-types --test benchmark/engine.test.mjs benchmark/ratings.test.mjs
+```
 
 ## Verify the official results
 
