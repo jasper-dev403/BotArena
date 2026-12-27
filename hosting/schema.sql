@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS inbox (
+  id TEXT PRIMARY KEY,
+  created INTEGER NOT NULL,
+  payload TEXT NOT NULL,
+  digest TEXT NOT NULL UNIQUE
+);
+CREATE INDEX IF NOT EXISTS inbox_created ON inbox(created);
+
+CREATE TABLE IF NOT EXISTS traffic_counts (
+  day TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  label TEXT NOT NULL,
+  n INTEGER NOT NULL,
+  PRIMARY KEY(day,kind,label)
+) WITHOUT ROWID;

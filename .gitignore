@@ -1,0 +1,21 @@
+node_modules/
+dist/
+work/
+attachments/
+dist-spectator/
+
+# Local credentials, snapshots and tournament logs
+.env
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.pem
+*.key
+
+.wrangler/
+.dev.vars*
+hosting/production.json
+*.botarena.json

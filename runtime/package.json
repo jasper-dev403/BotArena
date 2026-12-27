@@ -1,0 +1,7 @@
+{
+  "name": "botarena-runtime",
+  "private": true,
+  "dependencies": {
+    "isolated-vm": "5.0.4"
+  }
+}

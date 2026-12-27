@@ -1,0 +1,11 @@
+{
+  "name": "botarena-inbox",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "wrangler": "4.176.0"
+  },
+  "optionalDependencies": {
+    "node-win-x64": "24.14.0"
+  }
+}

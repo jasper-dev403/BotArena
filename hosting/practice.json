@@ -1,0 +1,47 @@
+{
+  "name": "botarena-practice",
+  "main": "practice.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "vars": {
+    "SITE": "https://example.invalid"
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "GAMES",
+        "class_name": "SnakePractice"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "SnakePractice"
+      ]
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "MOVES",
+      "namespace_id": "7102",
+      "simple": {
+        "limit": 100,
+        "period": 10
+      }
+    },
+    {
+      "name": "STARTS",
+      "namespace_id": "7103",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ]
+}
