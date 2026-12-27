@@ -8,7 +8,7 @@ import {
 } from "./engine.ts";
 import { controllers, type Controller } from "./controllers.ts";
 
-import { turnLimit } from "./protocol.ts";
+import { foodCount, turnLimit } from "./protocol.ts";
 export { turnLimit };
 export const initialLength = 3;
 
@@ -23,7 +23,7 @@ function generator(seed: number) {
 }
 
 function refill(state: State, random: () => number): State {
-  if (state.food.length >= 5) return state;
+  if (state.food.length >= foodCount) return state;
   const { width, height } = state;
   const taken = new Set(
     [...state.snakes.flat(), ...state.food].map(([x, y]) => y * width + x),
@@ -31,7 +31,7 @@ function refill(state: State, random: () => number): State {
   const empty: number[] = [];
   for (let i = 0; i < width * height; i++) if (!taken.has(i)) empty.push(i);
   const food: Cell[] = [...state.food];
-  while (food.length < 5 && empty.length) {
+  while (food.length < foodCount && empty.length) {
     const i = Math.floor(random() * empty.length);
     const cell = empty[i];
     empty[i] = empty[empty.length - 1];

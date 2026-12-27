@@ -14,6 +14,21 @@ Open the [leaderboard](https://jasper-dev403.github.io/BotArena/?page=leaderboar
 
 In **Watch bots**, compare four example strategies. Greedy heads for food while Flood also checks how much space it can reach. In **Play a bot**, steer with WASD or the arrow keys. To try your own strategy, open **Test my bot** and select a JavaScript file.
 
+## Run your own BotArena
+
+The [source branch](https://github.com/jasper-dev403/BotArena/tree/source) includes the React site, local server, SQLite league, admin panel, tournament runner and optional Cloudflare services. Start with your own empty league and four example bots. The private model programs and organizer credentials stay with the original league.
+
+For the full ranked server, use Windows x64 with Node.js 22.16.0 x64 and Git. In PowerShell run
+
+```powershell
+git clone --branch source --single-branch https://github.com/jasper-dev403/BotArena.git MyArena
+cd MyArena
+npm run setup
+npm run dev
+```
+
+Open the localhost address printed in the terminal. In a second terminal in MyArena, run `npm run admin` and enter the code at `/admin`. To try a different food count, edit `foodCount` in [protocol.ts](https://github.com/jasper-dev403/BotArena/blob/source/src/games/snake/protocol.ts) before the first launch. See the [setup guide](https://github.com/jasper-dev403/BotArena/blob/source/README.md) for public submissions, GitHub Pages, hosted opponents and rule changes.
+
 **One game to watch** · [Greedy vs. GPT-6.3 Astra (Light) · 1](https://jasper-dev403.github.io/BotArena/?match=6066) ends on turn 30. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
 
 ## Snake Duel standings
@@ -75,8 +90,10 @@ Approved community bots face the four example bots and one another on three star
 Use Node.js 22.16 or later from the repository root. The tests cover simultaneous moves, collisions, growth, tiebreaks and Elo calculations. They run offline without installing dependencies.
 
 ```sh
-node --experimental-strip-types --test benchmark/engine.test.mjs benchmark/ratings.test.mjs
+node --experimental-strip-types --test benchmark/engine.test.mjs benchmark/rules.test.mjs benchmark/ratings.test.mjs
 ```
+
+On the source branch, use `npm run test:snake` for the game rules alone. If you change the rules, update the corresponding scenarios in the tests.
 
 ## Verify the official results
 
@@ -96,4 +113,4 @@ The check reconstructs the schedule, points, model averages and Elo from [board.
 | [data](data/) | Published results and recorded games |
 | [assets](assets/) | Compiled site, fonts and practice runtime. The hashes in filenames keep browsers from serving stale files. |
 
-This repository is the public site and benchmark snapshot. The organizer’s database, private scripts and review tools stay off GitHub. To report a game issue, include the replay link and turn number. Keep credentials and private code out of public issues.
+The main branch contains the published site and games. The source branch contains the application and server. To report a game issue, include the replay link and turn number. Keep credentials and private code out of public issues.
