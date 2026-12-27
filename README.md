@@ -18,16 +18,16 @@ In **Watch bots**, compare four example strategies. Greedy heads for food while 
 
 The [source branch](https://github.com/jasper-dev403/BotArena/tree/source) includes the React site, local server, SQLite league, admin panel, tournament runner and optional Cloudflare services. Start with your own empty league and four example bots. The private model programs and organizer credentials stay with the original league.
 
-For the full ranked server, use Windows x64 with Node.js 22.16.0 x64 and Git. In PowerShell run
+Use Node.js 22 or 24 with npm. Setup installs its own Node runtime inside the project, so you can keep your current version. Tested on Windows x64 and Ubuntu x64. The [platform guide](https://github.com/jasper-dev403/BotArena/tree/source#local-setup) also covers Apple silicon and Linux ARM64.
 
-```powershell
+```sh
 git clone --branch source --single-branch https://github.com/jasper-dev403/BotArena.git MyArena
 cd MyArena
 npm run setup
 npm run dev
 ```
 
-Open the localhost address printed in the terminal. In a second terminal in MyArena, run `npm run admin` and enter the code at `/admin`. To try a different food count, edit `foodCount` in [protocol.ts](https://github.com/jasper-dev403/BotArena/blob/source/src/games/snake/protocol.ts) before the first launch. See the [setup guide](https://github.com/jasper-dev403/BotArena/blob/source/README.md) for public submissions, GitHub Pages, hosted opponents and rule changes.
+Alternatively, [download the source ZIP](https://github.com/jasper-dev403/BotArena/archive/refs/heads/source.zip), extract it and run the two npm commands from the folder containing package.json. Open the localhost address printed in the terminal. In a second terminal in MyArena, run `npm run admin` and enter the code at `/admin`. To try a different food count, edit `foodCount` in [protocol.ts](https://github.com/jasper-dev403/BotArena/blob/source/src/games/snake/protocol.ts) before the first launch. See the [setup guide](https://github.com/jasper-dev403/BotArena/blob/source/README.md) for public submissions, GitHub Pages, hosted opponents and rule changes.
 
 **One game to watch** · [Greedy vs. GPT-6.3 Astra (Light) · 1](https://jasper-dev403.github.io/BotArena/?match=6066) ends on turn 30. Watch the lengths as the snakes close in. Both heads land on the same square, so the longer snake wins.
 
